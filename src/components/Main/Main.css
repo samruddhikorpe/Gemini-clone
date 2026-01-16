@@ -47,7 +47,7 @@
 }
 
 .main .card{
-    height: 150px;
+    height: 145px;
     padding: 15px;
     background-color: #f0f4f9;
     cursor: pointer;
@@ -83,7 +83,7 @@
     max-width: 900px;
     padding: 0px, 20px;
     margin: auto;
-
+ 
 }
 
 .search-box{
@@ -100,4 +100,24 @@
     width: 24px;
     cursor: pointer;
 }
- 
+
+.search-box input{
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    font-size: 18px;
+}
+
+ .search-box div{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+ }
+
+ .main .bottom-info{
+    font-size: 13px;
+    margin: 15px auto;
+    text-align: center;
+    font-weight: 400;
+ }

@@ -1,34 +1,37 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-});
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
-// 🔹 Declare runChat function
-export async function runChat(userInput) {
-  const tools = [
-    {
-      googleSearch: {},
-    },
-  ];
+if (!apiKey) {
+  throw new Error("VITE_GEMINI_API_KEY is missing. Check .env and restart Vite.");
+
+}
+
+const ai = new GoogleGenAI({ apiKey });
+
+let isRequestInProgress = false;
+
+const runChat = async (prompt) => {
+  if(isRequestInProgress){
+    throw new Error("Please wait before sending anther message");
+  }
+
+ isRequestInProgress = true;
+
+ try {
+  const model = "gemini-3-flash-preview";
 
   const config = {
+    temperature: 1.1,
     thinkingConfig: {
       thinkingLevel: "HIGH",
     },
-    tools,
   };
-
-  const model = "gemini-3-flash-preview";
 
   const contents = [
     {
       role: "user",
-      parts: [
-        {
-          text: userInput, // dynamic input
-        },
-      ],
+      parts: [{ text: prompt }],
     },
   ];
 
@@ -37,16 +40,27 @@ export async function runChat(userInput) {
     config,
     contents,
   });
+  
+  let fullResponse = "";
 
-  // 🔹 Stream response
   for await (const chunk of response) {
     if (chunk.text) {
-      process.stdout.write(chunk.text); // better for chat-like output
+      fullResponse += chunk.text;
     }
   }
+  console.log(fullResponse);
+  return fullResponse;
 
-  console.log("\n"); // new line after response
-}
+  } 
+  finally{
+    //to allow next request after completion
+    setTimeout(() =>{
+      isRequestInProgress = false;
+    }, 5000);
+  }
+};
 
-// 🔹 Call runChat
-export default runChat("Explain JavaScript in simple words");
+export default runChat;
+
+
+

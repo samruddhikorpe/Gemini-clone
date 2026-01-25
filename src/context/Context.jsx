@@ -1,18 +1,35 @@
-import { createContext } from "react";
+import { createContext, useState } from "react";
 import runChat from "../config/gemini";
 
 export const Context = createContext();
 
-
 const ContextProvider =(props)=>{
 
-    const onSent = async (prompt) =>{
-         await runchat(prompt)
-    }
+    const[input,setInput] = useState("");
+    const [recentPrompt,setRecentPrompt] = useState("");
+    const[prevPrompts,setPrevPrompts] = useState([]);
+    const[showResult,setShowresult] = useState(false);
+    const[loading,setLoading] = useState(false);
+    const[resultData,setResultData] = useState("");
 
-    onSent("What is react js?")
-    
+    const onSent = async (prompt) =>{
+        setResultData("")
+        setLoading(true)
+        setShowresult(true)
+        await runChat(input)
+    }
+  
     const contextValue = {
+        prevPrompts,
+        setPrevPrompts,
+        onSent,
+        setRecentPrompt,
+        recentPrompt,
+        showResult,
+        loading,
+        resultData,
+        input,
+        setInput
 
     }
     return(

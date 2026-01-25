@@ -15,10 +15,10 @@ const runChat = async (prompt) => {
   if(isRequestInProgress){
     throw new Error("Please wait before sending anther message");
   }
-
+   
  isRequestInProgress = true;
-
  try {
+
   const model = "gemini-3-flash-preview";
 
   const config = {

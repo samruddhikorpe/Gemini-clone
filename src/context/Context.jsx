@@ -12,11 +12,31 @@ const ContextProvider =(props)=>{
     const[loading,setLoading] = useState(false);
     const[resultData,setResultData] = useState("");
 
+    const delayPara =(index,nextWord) => {
+
+    }
     const onSent = async (prompt) =>{
         setResultData("")
         setLoading(true)
         setShowresult(true)
-        await runChat(input)
+        setRecentPrompt(input)
+        // to make main words bold
+        const fullResponse =await runChat(input)
+        let fullResponseArray = fullResponse.split("**");
+        let newResponse ="";
+        for(let i=0; i < fullResponseArray.length; i++)
+        {
+            if(i===0||i%2 !==1){
+                newResponse += fullResponse[i];
+            }
+            else{
+                newResponse += "<b>" + fullResponseArray[i] + "</b>";
+            }
+
+        }
+        setResultData(newResponse)
+        setLoading(false)
+        setInput("")
     }
   
     const contextValue = {

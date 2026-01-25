@@ -18,6 +18,10 @@ const Main = () => {
 
         </div>
         <div className="main-container">
+    {/* if resutlt is not true */}
+            {!showResult
+            ?<>
+               
             <div className="greet">
                 <p><span>Hello,Dev.</span></p>
                 <p>How Can I Help You Today?</p>
@@ -42,6 +46,28 @@ const Main = () => {
                     <img src={assets.code_icon} alt="" />
                      </div>
                 </div>
+            </>
+            // if result is true
+            :<div className='result'>
+                <div className="result-title">
+                    <img src={assets.user_icon} alt="" />
+                    <p>{recentPrompt}</p>
+                </div>
+                <div className="result-data">
+                    <img src={assets.gemini_icon} alt="" />
+                    {loading
+                    ?<div className='loader'>
+                        <hr />
+                        <hr />
+                        <hr />
+                     </div>
+                    :<p dangerouslySetInnerHTML={{__html:resultData}}/>
+                    }
+                </div>
+
+            </div>
+            }
+
                 <div className="main-bottom">
                     <div className="search-box">
                         <input onChange={(e)=>setInput(e.target.value)} value={input} type="text" placeholder='Enter prompt here' />

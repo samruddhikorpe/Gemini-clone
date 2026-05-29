@@ -19,13 +19,10 @@ const runChat = async (prompt) => {
  isRequestInProgress = true;
  try {
 
-  const model = "gemini-3-flash-preview";
+  const model = "gemini-2.5-flash";
 
   const config = {
     temperature: 1.1,
-    thinkingConfig: {
-      thinkingLevel: "HIGH",
-    },
   };
 
   const contents = [
@@ -35,11 +32,12 @@ const runChat = async (prompt) => {
     },
   ];
 
-  const response = await ai.models.generateContentStream({
-    model,
-    config,
-    contents,
-  });
+const response = await ai.models.generateContent({
+  model: "gemini-2.5-flash",
+  contents: prompt,
+});
+
+return response.text;
   
   let fullResponse = "";
 
